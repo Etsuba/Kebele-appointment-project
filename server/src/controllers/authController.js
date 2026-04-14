@@ -23,7 +23,7 @@ exports.register=async(req , res)=>{
 
 //login admin
 exports.login=async(req,res)=>{
-    const{email, password}=request.body;
+    const{email, password}=req.body;
     const user=await prisma.user.findUnique({
         where:{email:email}
     });
