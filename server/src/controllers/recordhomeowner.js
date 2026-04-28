@@ -12,8 +12,9 @@ const prisma =new PrismaClient();
   familyInfo: z.string().optional(),
   
 })
+
 module.exports = { homeownerschema };
- const createHomeowner=async(req,res)=>{
+ const createHomeowner= async(req,res)=>{
     try{ 
         const validatedData=homeownerschema.parse(req.body);
         
@@ -28,5 +29,6 @@ module.exports = { homeownerschema };
     catch(error){
          res.status(400).json({error:error.errors});
     }
-module.exports={createHomeowner}
+
 }
+module.exports={createHomeowner, homeownerschema }
